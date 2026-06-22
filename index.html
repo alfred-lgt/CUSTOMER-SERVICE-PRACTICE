@@ -1,0 +1,1255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practice Work of Customer Service — Group 1-A</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #161f19;
+        --paper: #f1ead6;
+        --paper-soft: #e9e0c8;
+        --canvas: #102019;
+        --canvas-soft: #173329;
+        --canvas-softer: #1e3d30;
+        --gold: #dca432;
+        --rust: #b5482f;
+        --sage: #86ac93;
+        --line: rgba(241, 234, 214, 0.14);
+        --line-dark: rgba(22, 31, 25, 0.14);
+        --shadow: 0 20px 50px rgba(8, 16, 12, 0.35);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--paper);
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      ::selection {
+        background: var(--gold);
+        color: var(--ink);
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      video {
+        max-width: 100%;
+        display: block;
+        background: #000;
+      }
+
+      .mono {
+        font-family: "IBM Plex Mono", monospace;
+        letter-spacing: 0.02em;
+      }
+      .eyebrow {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        gap: 0.6em;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 1.4em;
+        height: 1px;
+        background: var(--gold);
+        display: inline-block;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Fraunces", serif;
+        margin: 0;
+        color: inherit;
+        font-weight: 600;
+      }
+
+      .section {
+        position: relative;
+        padding: 7rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+      @media (max-width: 640px) {
+        .section {
+          padding: 5rem 1.1rem;
+          min-height: auto;
+        }
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: 920px;
+        margin: 0 auto;
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid var(--gold);
+        background: transparent;
+        color: var(--gold);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.85rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.95rem 2.1rem;
+        border-radius: 999px;
+        cursor: pointer;
+        transition:
+          background 0.35s ease,
+          color 0.35s ease,
+          transform 0.25s ease,
+          box-shadow 0.35s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6em;
+      }
+      .btn:hover,
+      .btn:focus-visible {
+        background: var(--gold);
+        color: var(--ink);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(220, 164, 50, 0.25);
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--paper);
+        outline-offset: 3px;
+      }
+      .btn svg {
+        width: 1em;
+        height: 1em;
+        transition: transform 0.35s ease;
+      }
+      .btn:hover svg {
+        transform: translateY(3px);
+      }
+
+      /* ---------- reveal-on-scroll ---------- */
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+          transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .reveal.is-in {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .reveal {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      /* ====================== INTRO ====================== */
+      #intro {
+        background:
+          radial-gradient(
+            ellipse at 50% -10%,
+            rgba(220, 164, 50, 0.16),
+            transparent 55%
+          ),
+          var(--canvas);
+        text-align: center;
+        overflow: hidden;
+      }
+      #intro::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(var(--line) 1px, transparent 1px);
+        background-size: 100% 56px;
+        opacity: 0.35;
+        mask-image: radial-gradient(
+          circle at 50% 35%,
+          black 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .logo-stamp {
+        position: relative;
+        width: clamp(96px, 16vw, 150px);
+        margin: 0 auto 1.8rem;
+        opacity: 0;
+        transform: scale(0.6) rotate(-8deg);
+        animation: stampIn 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) 0.15s forwards;
+      }
+      .logo-stamp img {
+        width: 100%;
+        filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.45));
+      }
+      .logo-ring {
+        position: absolute;
+        inset: -18px;
+        border: 1px dashed var(--gold);
+        border-radius: 50%;
+        opacity: 0.5;
+        animation: spinSlow 30s linear infinite;
+      }
+      @keyframes stampIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.5) rotate(-14deg);
+        }
+        60% {
+          opacity: 1;
+          transform: scale(1.08) rotate(3deg);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) rotate(0deg);
+        }
+      }
+      @keyframes spinSlow {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .intro-title {
+        font-size: clamp(2rem, 6.4vw, 3.6rem);
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        opacity: 0;
+        animation: fadeUp 0.8s ease 0.55s forwards;
+      }
+      .intro-title em {
+        color: var(--gold);
+        font-style: italic;
+      }
+      .intro-sub {
+        margin-top: 1rem;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.8rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--sage);
+        opacity: 0;
+        animation: fadeUp 0.8s ease 0.75s forwards;
+      }
+      .intro-btn-wrap {
+        margin-top: 3rem;
+        opacity: 0;
+        animation: fadeUp 0.8s ease 0.95s forwards;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ====================== COVER ====================== */
+      #cover {
+        background:
+          repeating-linear-gradient(
+            var(--line-dark) 0 1px,
+            transparent 1px 38px
+          ),
+          var(--paper);
+        color: var(--ink);
+      }
+      #cover .eyebrow {
+        color: var(--rust);
+        justify-content: center;
+      }
+      #cover .eyebrow::before {
+        background: var(--rust);
+      }
+      .cover-head {
+        text-align: center;
+        margin-bottom: 2.6rem;
+      }
+      .cover-head h2 {
+        font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+        margin-top: 0.5rem;
+      }
+
+      .ledger {
+        background: rgba(22, 31, 25, 0.04);
+        border: 1px solid var(--line-dark);
+        border-radius: 14px;
+        padding: 0.4rem;
+        margin-bottom: 2.2rem;
+      }
+      .ledger-row {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 1rem;
+        padding: 0.85rem 1.1rem;
+        border-bottom: 1px solid var(--line-dark);
+      }
+      .ledger-row:last-child {
+        border-bottom: none;
+      }
+      .ledger-row .k {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--rust);
+        align-self: center;
+      }
+      .ledger-row .v {
+        font-weight: 600;
+        align-self: center;
+      }
+      @media (max-width: 560px) {
+        .ledger-row {
+          grid-template-columns: 1fr;
+          gap: 0.2rem;
+        }
+      }
+
+      .roster-title {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink);
+        opacity: 0.6;
+        margin-bottom: 0.6rem;
+      }
+      .roster {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+        margin-bottom: 2.6rem;
+      }
+      .roster th {
+        text-align: left;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--rust);
+        padding: 0 0.7rem 0.6rem;
+        border-bottom: 1px solid var(--ink);
+      }
+      .roster td {
+        padding: 0.65rem 0.7rem;
+        border-bottom: 1px solid var(--line-dark);
+      }
+      .roster td.no {
+        font-family: "IBM Plex Mono", monospace;
+        opacity: 0.55;
+        width: 2.4em;
+      }
+      .roster td.reg {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.85rem;
+        white-space: nowrap;
+      }
+      .roster tr:hover td {
+        background: rgba(181, 72, 47, 0.06);
+      }
+      @media (max-width: 560px) {
+        .roster {
+          font-size: 0.78rem;
+        }
+        .roster td,
+        .roster th {
+          padding: 0.5rem 0.4rem;
+        }
+      }
+
+      .group-stamp {
+        text-align: center;
+        margin: 1rem 0 2.6rem;
+      }
+      .group-stamp .tag {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink);
+        opacity: 0.55;
+        margin-bottom: 0.4rem;
+      }
+      .group-stamp .big {
+        font-family: "Fraunces", serif;
+        font-style: italic;
+        font-weight: 700;
+        font-size: clamp(2.6rem, 9vw, 5rem);
+        color: var(--rust);
+        letter-spacing: 0.01em;
+        line-height: 1;
+        transform: rotate(-2deg);
+        display: inline-block;
+        border: 3px solid var(--rust);
+        padding: 0.1em 0.5em;
+        border-radius: 10px;
+      }
+
+      #cover .btn {
+        border-color: var(--rust);
+        color: var(--rust);
+      }
+      #cover .btn:hover,
+      #cover .btn:focus-visible {
+        background: var(--rust);
+        color: var(--paper);
+      }
+      .cover-btn-wrap {
+        text-align: center;
+      }
+
+      /* ====================== REPORT ====================== */
+      #report {
+        background: var(--canvas);
+        align-items: stretch;
+      }
+      .report-head {
+        text-align: center;
+        margin-bottom: 3.2rem;
+      }
+      .report-head h2 {
+        font-size: clamp(1.7rem, 4vw, 2.4rem);
+        margin-top: 0.5rem;
+      }
+
+      .rep-block {
+        margin-bottom: 4.2rem;
+      }
+      .rep-block:last-child {
+        margin-bottom: 0;
+      }
+      .rep-num {
+        font-family: "Fraunces", serif;
+        font-style: italic;
+        font-size: 0.95rem;
+        color: var(--gold);
+        margin-bottom: 0.3rem;
+      }
+      .rep-block h3 {
+        font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+        margin-bottom: 1rem;
+      }
+      .rep-block p {
+        color: rgba(241, 234, 214, 0.82);
+        line-height: 1.7;
+        font-size: 1rem;
+        max-width: 680px;
+      }
+      .rep-block p + p {
+        margin-top: 0.9rem;
+      }
+
+      .stamp-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 0.9rem;
+        margin-top: 1.4rem;
+      }
+      .stamp-card {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1.1rem 1.2rem;
+        background: var(--canvas-soft);
+        position: relative;
+      }
+      .stamp-card .name {
+        font-weight: 600;
+        margin-bottom: 0.15rem;
+      }
+      .stamp-card .loc {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.74rem;
+        color: rgba(241, 234, 214, 0.55);
+      }
+      .stamp-card .verdict {
+        position: absolute;
+        top: 0.8rem;
+        right: 0.8rem;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+        padding: 0.25em 0.6em;
+        border-radius: 999px;
+        border: 1px solid currentColor;
+      }
+      .stamp-card.declined {
+        opacity: 0.75;
+      }
+      .stamp-card.declined .verdict {
+        color: var(--rust);
+      }
+      .stamp-card.approved {
+        border-color: var(--sage);
+        background: var(--canvas-softer);
+      }
+      .stamp-card.approved .verdict {
+        color: var(--sage);
+      }
+      .stamp-card .note {
+        margin-top: 0.5rem;
+        font-size: 0.82rem;
+        color: rgba(241, 234, 214, 0.6);
+      }
+
+      .find-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin-top: 1.4rem;
+      }
+      .find-card {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1.3rem 1.3rem 1.4rem;
+        background: var(--canvas-soft);
+      }
+      .find-card .ico {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 1px solid var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gold);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        margin-bottom: 0.8rem;
+      }
+      .find-card h4 {
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: 1.02rem;
+        margin: 0 0 0.45rem;
+      }
+      .find-card p {
+        font-size: 0.88rem;
+        line-height: 1.55;
+        color: rgba(241, 234, 214, 0.78);
+        margin: 0;
+      }
+
+      .challenge-list {
+        list-style: none;
+        margin: 1.4rem 0 0;
+        padding: 0;
+        display: grid;
+        gap: 0.8rem;
+      }
+      .challenge-list li {
+        border-left: 2px solid var(--rust);
+        padding: 0.2rem 0 0.2rem 1rem;
+        color: rgba(241, 234, 214, 0.82);
+        line-height: 1.6;
+        font-size: 0.96rem;
+      }
+
+      .rec-list {
+        list-style: none;
+        margin: 1.4rem 0 1.8rem;
+        padding: 0;
+        display: grid;
+        gap: 0.6rem;
+      }
+      .rec-list li {
+        display: flex;
+        gap: 0.7rem;
+        color: rgba(241, 234, 214, 0.82);
+        font-size: 0.96rem;
+        line-height: 1.55;
+      }
+      .rec-list li::before {
+        content: "—";
+        color: var(--gold);
+        flex: none;
+      }
+      .conclusion-note {
+        border-top: 1px solid var(--line);
+        padding-top: 1.6rem;
+        margin-top: 0.6rem;
+      }
+
+      /* ====================== GALLERY ====================== */
+      #gallery {
+        background: var(--canvas-soft);
+      }
+      .gallery-head {
+        text-align: center;
+        margin-bottom: 2.6rem;
+      }
+      .gallery-head h2 {
+        font-size: clamp(1.6rem, 3.8vw, 2.2rem);
+        margin-top: 0.5rem;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+      @media (max-width: 720px) {
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .gallery-item {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        aspect-ratio: 4/5;
+        background: #0c1612;
+      }
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .gallery-item:hover img {
+        transform: scale(1.06);
+      }
+      .gallery-cap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 0.9rem 1rem;
+        background: linear-gradient(to top, rgba(8, 14, 11, 0.85), transparent);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        color: var(--paper);
+      }
+
+      /* ====================== VIDEOS ====================== */
+      #videos {
+        background: var(--canvas);
+      }
+      .videos-head {
+        text-align: center;
+        margin-bottom: 1.4rem;
+      }
+      .videos-head h2 {
+        font-size: clamp(1.6rem, 3.8vw, 2.2rem);
+        margin-top: 0.5rem;
+      }
+      .videos-intro {
+        max-width: 620px;
+        margin: 0 auto 2.8rem;
+        text-align: center;
+        color: rgba(241, 234, 214, 0.78);
+        line-height: 1.65;
+      }
+      .video-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-bottom: 3rem;
+      }
+      @media (max-width: 860px) {
+        .video-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .video-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .video-card {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+        background: var(--canvas-soft);
+      }
+      .video-card video {
+        width: 100%;
+        aspect-ratio: 16/10;
+        background: #000;
+      }
+      .video-card .vc-label {
+        padding: 0.7rem 0.9rem;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        color: rgba(241, 234, 214, 0.6);
+      }
+
+      .closing-note {
+        max-width: 620px;
+        margin: 0 auto 2.2rem;
+        text-align: center;
+        color: rgba(241, 234, 214, 0.85);
+        line-height: 1.7;
+        font-size: 1.02rem;
+      }
+      .closing-note .eyebrow {
+        justify-content: center;
+        margin-bottom: 1rem;
+      }
+
+      .video-final {
+        max-width: 680px;
+        margin: 0 auto;
+        border: 1px solid var(--gold);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--canvas-soft);
+        box-shadow: var(--shadow);
+      }
+      .video-final video {
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: #000;
+      }
+      .video-final .vc-label {
+        padding: 0.9rem 1.1rem;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.74rem;
+        letter-spacing: 0.1em;
+        color: var(--gold);
+        text-transform: uppercase;
+      }
+
+      /* ====================== CONCLUSION ====================== */
+      #conclusion {
+        background:
+          radial-gradient(
+            ellipse at 50% 110%,
+            rgba(220, 164, 50, 0.14),
+            transparent 60%
+          ),
+          var(--canvas);
+        text-align: center;
+      }
+      #conclusion h2 {
+        font-size: clamp(1.8rem, 4.4vw, 2.6rem);
+        max-width: 680px;
+      }
+      #conclusion p {
+        margin-top: 1.1rem;
+        color: rgba(241, 234, 214, 0.78);
+        line-height: 1.7;
+        max-width: 560px;
+      }
+      .signoff {
+        margin-top: 3.4rem;
+        padding-top: 1.8rem;
+        border-top: 1px solid var(--line);
+        width: 100%;
+        max-width: 380px;
+      }
+      .signoff .tag {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--sage);
+        margin-bottom: 0.5rem;
+      }
+      .signoff .name {
+        font-family: "Fraunces", serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: 1.4rem;
+      }
+      .signoff .grp {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.78rem;
+        color: var(--gold);
+        margin-top: 0.3rem;
+        letter-spacing: 0.08em;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= INTRO ================= -->
+    <section id="intro" class="section">
+      <div class="wrap" style="text-align: center">
+        <div class="logo-stamp">
+          <div class="logo-ring"></div>
+          <img src="img/dartulogo.png" alt="University logo" loading="eager" />
+        </div>
+        <h1 class="intro-title">
+          Practice Work of<br /><em>Customer Service</em>
+        </h1>
+        <p class="intro-sub mono">A Field Observation Study</p>
+        <div class="intro-btn-wrap">
+          <button class="btn" data-target="#cover">
+            Explore
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COVER ================= -->
+    <section id="cover" class="section">
+      <div class="wrap">
+        <div class="cover-head reveal">
+          <p class="eyebrow">School of Business Studies</p>
+          <h2>
+            Certificate in Business Administration
+            <span class="mono" style="font-size: 0.6em; opacity: 0.6"
+              >(CABA)</span
+            >
+          </h2>
+        </div>
+
+        <div class="ledger reveal">
+          <div class="ledger-row">
+            <div class="k">Course Name</div>
+            <div class="v">Customer Services</div>
+          </div>
+          <div class="ledger-row">
+            <div class="k">Code</div>
+            <div class="v mono">LB 014</div>
+          </div>
+          <div class="ledger-row">
+            <div class="k">Lecturer</div>
+            <div class="v">Madam Nancy Macha</div>
+          </div>
+          <div class="ledger-row">
+            <div class="k">Task</div>
+            <div class="v">Group Assignment Practice</div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <p class="roster-title">Roster — Group 1-A</p>
+          <table class="roster">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Name</th>
+                <th>Reg. No</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="no">1</td>
+                <td>Mudilo Yuma</td>
+                <td class="reg">DarTU/CABA/025/158</td>
+              </tr>
+              <tr>
+                <td class="no">2</td>
+                <td>Hellen Antony</td>
+                <td class="reg">DarTU/CABA/025/144</td>
+              </tr>
+              <tr>
+                <td class="no">3</td>
+                <td>Brian David</td>
+                <td class="reg">DarTU/CABA/025/137</td>
+              </tr>
+              <tr>
+                <td class="no">4</td>
+                <td>Idris Juma Shabani</td>
+                <td class="reg">DarTU/CABA/025/089</td>
+              </tr>
+              <tr>
+                <td class="no">5</td>
+                <td>Naomi Ezekiel</td>
+                <td class="reg">DarTU/CABA/025/093</td>
+              </tr>
+              <tr>
+                <td class="no">6</td>
+                <td>Erick Godfrey</td>
+                <td class="reg">DarTU/CABA/025/084</td>
+              </tr>
+              <tr>
+                <td class="no">7</td>
+                <td>Glory Robert</td>
+                <td class="reg">DarTU/CABA/025/033</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="group-stamp reveal">
+          <div class="tag">Submitted by</div>
+          <div class="big">GROUP 1-A</div>
+        </div>
+
+        <div class="cover-btn-wrap reveal">
+          <button class="btn" data-target="#report">
+            Explore
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REPORT ================= -->
+    <section id="report" class="section">
+      <div class="wrap">
+        <div class="report-head reveal">
+          <p class="eyebrow" style="justify-content: center">
+            Field Study Report
+          </p>
+          <h2>Observing Customer Service in Practice</h2>
+        </div>
+
+        <div class="rep-block reveal">
+          <div class="rep-num">01</div>
+          <h3>Introduction</h3>
+          <p>
+            <strong>Authors:</strong> CABA students, Tumaini University —
+            Course: Fundamentals of Customer Service.
+          </p>
+          <p>
+            <strong>Objective:</strong> Observe real-world customer service
+            practices, identifying good habits and areas for improvement.
+          </p>
+        </div>
+
+        <div class="rep-block reveal">
+          <div class="rep-num">02</div>
+          <h3>Methodology &amp; Businesses Visited</h3>
+          <p>
+            Four supermarkets denied our study requests due to management
+            restrictions. One site approved observation, on the condition of no
+            photo or video recording inside.
+          </p>
+          <div class="stamp-grid">
+            <div class="stamp-card declined">
+              <div class="verdict mono">declined</div>
+              <div class="name">Choppers</div>
+              <div class="loc">Mlimani City</div>
+            </div>
+            <div class="stamp-card declined">
+              <div class="verdict mono">declined</div>
+              <div class="name">Discounts</div>
+              <div class="loc">Palm Village</div>
+            </div>
+            <div class="stamp-card declined">
+              <div class="verdict mono">declined</div>
+              <div class="name">Home City</div>
+              <div class="loc">Palm Village</div>
+            </div>
+            <div class="stamp-card declined">
+              <div class="verdict mono">declined</div>
+              <div class="name">Dar Village</div>
+              <div class="loc">Rose Garden</div>
+            </div>
+            <div class="stamp-card approved">
+              <div class="verdict mono">approved</div>
+              <div class="name">ViVA Market</div>
+              <div class="loc">Mwenge Stendi</div>
+              <div class="note">No photo/video recording permitted inside.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rep-block reveal">
+          <div class="rep-num">03</div>
+          <h3>Key Findings — ViVA Market</h3>
+          <div class="find-grid">
+            <div class="find-card">
+              <div class="ico mono">01</div>
+              <h4>Staff &amp; Demographics</h4>
+              <p>
+                7 total staff — 5 male, 2 female. Female staff were noted as
+                more sociable with customers.
+              </p>
+            </div>
+            <div class="find-card">
+              <div class="ico mono">02</div>
+              <h4>Communication</h4>
+              <p>
+                Professional and respectful overall. The supervisor was
+                bilingual in English and Swahili, though a few employees
+                struggled with eye contact.
+              </p>
+            </div>
+            <div class="find-card">
+              <div class="ico mono">03</div>
+              <h4>Presentation</h4>
+              <p>
+                Clean uniforms, organised shelves, and a tidy, well-kept
+                shopping environment.
+              </p>
+            </div>
+            <div class="find-card">
+              <div class="ico mono">04</div>
+              <h4>Operations &amp; Perks</h4>
+              <p>
+                Delivery services offered. Loyal customers are tracked for
+                year-end rewards; free bags for large purchases, charged for
+                small ones.
+              </p>
+            </div>
+            <div class="find-card">
+              <div class="ico mono">05</div>
+              <h4>Complaint Handling</h4>
+              <p>
+                Angry customers are moved to the supervisor's office, resolving
+                issues quietly and keeping the shop floor peaceful.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rep-block reveal">
+          <div class="rep-num">04</div>
+          <h3>Challenges</h3>
+          <ul class="challenge-list">
+            <li>
+              High rejection rate from supermarkets, leading to lost time and
+              delayed responses.
+            </li>
+            <li>
+              No photo or video evidence was permitted inside the successful
+              site.
+            </li>
+          </ul>
+        </div>
+
+        <div class="rep-block reveal">
+          <div class="rep-num">05</div>
+          <h3>Recommendations &amp; Conclusion</h3>
+          <ul class="rec-list">
+            <li>Businesses should be more supportive of student research.</li>
+            <li>Managers should be more accessible to researchers.</li>
+            <li>Staff should work on improving eye contact with customers.</li>
+          </ul>
+          <p class="conclusion-note">
+            The study successfully bridged classroom theory with practical
+            business operations, proving that communication, cleanliness, and
+            proper conflict resolution drive customer satisfaction.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <section id="gallery" class="section">
+      <div class="wrap">
+        <div class="gallery-head reveal">
+          <p class="eyebrow" style="justify-content: center">From the Field</p>
+          <h2>A Look at the Visit</h2>
+        </div>
+        <div class="gallery-grid reveal">
+          <div class="gallery-item">
+            <img
+              src="img/WhatsApp Image  1.jpeg"
+              alt="Field photo from the study, image one"
+              loading="lazy"
+            />
+            <div class="gallery-cap">01 — Field photo</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="img/WhatsApp Image 2.jpeg"
+              alt="Field photo from the study, image two"
+              loading="lazy"
+            />
+            <div class="gallery-cap">02 — Field photo</div>
+          </div>
+          <div class="gallery-item">
+            <img
+              src="img/WhatsApp Image 3.jpeg"
+              alt="Field photo from the study, image three"
+              loading="lazy"
+            />
+            <div class="gallery-cap">03 — Field photo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIDEOS ================= -->
+    <section id="videos" class="section">
+      <div class="wrap">
+        <div class="videos-head reveal">
+          <p class="eyebrow" style="justify-content: center">Footage</p>
+          <h2>Observation Clips</h2>
+        </div>
+        <p class="videos-intro reveal">
+          Six short clips recorded during the visit, documenting the shop floor,
+          staff conduct, and the overall customer experience at ViVA Market.
+        </p>
+
+        <div class="video-grid reveal">
+          <div class="video-card">
+            <video
+              controls
+              preload="none"
+              poster=""
+              data-src="video/WhatsApp Video 1.mp4"
+            ></video>
+            <div class="vc-label">Clip 01</div>
+          </div>
+          <div class="video-card">
+            <video
+              controls
+              preload="none"
+              data-src="video/WhatsApp Video 2.mp4"
+            ></video>
+            <div class="vc-label">Clip 02</div>
+          </div>
+          <div class="video-card">
+            <video
+              controls
+              preload="none"
+              data-src="video/WhatsApp Video 3.mp4"
+            ></video>
+            <div class="vc-label">Clip 03</div>
+          </div>
+          <div class="video-card">
+            <video
+              controls
+              preload="none"
+              data-src="video/WhatsApp Video 4.mp4"
+            ></video>
+            <div class="vc-label">Clip 04</div>
+          </div>
+          <div class="video-card">
+            <video
+              controls
+              preload="none"
+              data-src="video/WhatsApp Video 5.mp4"
+            ></video>
+            <div class="vc-label">Clip 05</div>
+          </div>
+          <div class="video-card">
+            <video
+              controls
+              preload="none"
+              data-src="video/WhatsApp Video 6.mp4"
+            ></video>
+            <div class="vc-label">Clip 06</div>
+          </div>
+        </div>
+
+        <div class="closing-note reveal">
+          <p class="eyebrow">One Last Stop</p>
+          <p>
+            We also interviewed a customer shopping at ViVA Market, to hear the
+            visit from the other side of the till.
+          </p>
+        </div>
+
+        <div class="video-final reveal">
+          <video
+            controls
+            preload="none"
+            data-src="video/WhatsApp Video end.mp4"
+          ></video>
+          <div class="vc-label">Customer Interview — Closing</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONCLUSION ================= -->
+    <section id="conclusion" class="section">
+      <div
+        class="wrap"
+        style="display: flex; flex-direction: column; align-items: center"
+      >
+        <p class="eyebrow reveal" style="justify-content: center">Thank You</p>
+        <h2 class="reveal">Thanks for exploring our customer service study.</h2>
+        <p class="reveal">
+          We hope this walkthrough of ViVA Market gave you a clear picture of
+          what good — and not-so-good — customer service looks like in practice.
+        </p>
+        <div class="signoff reveal">
+          <div class="tag">Made by</div>
+          <div class="name">Alfred</div>
+          <div class="grp">Group 1-A</div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // smooth-scroll for Explore buttons
+      document.querySelectorAll("[data-target]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = document.querySelector(
+            btn.getAttribute("data-target"),
+          );
+          if (target)
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      // reveal-on-scroll
+      const revealEls = document.querySelectorAll(".reveal");
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: "0px 0px -60px 0px" },
+      );
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      // lazy-load videos only when scrolled near viewport, to keep the page light
+      const lazyVideos = document.querySelectorAll("video[data-src]");
+      const videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const v = entry.target;
+              v.src = v.getAttribute("data-src");
+              v.removeAttribute("data-src");
+              videoObserver.unobserve(v);
+            }
+          });
+        },
+        { rootMargin: "200px 0px" },
+      );
+      lazyVideos.forEach((v) => videoObserver.observe(v));
+    </script>
+  </body>
+</html>
